@@ -1,97 +1,22 @@
-<!DOCTYPE html>
-<html lang="ru" data-lang="ru">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Works — Niorze Design Studio</title>
-<meta name="description" content="Полное портфолио Niorze Studio — UI/UX для игровых проектов." />
-<link rel="icon" type="image/svg+xml" href="assets/bat.svg" />
-<link rel="preconnect" href="https://fonts.cdnfonts.com" />
-<link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=32" />
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-</head>
-<body data-page="works">
-
-<div class="bg-layer" aria-hidden="true">
-  <div class="bg-image"></div>
-  <div class="bg-vignette"></div>
-  <div class="bg-grain"></div>
-</div>
-
-<header class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <img class="bat-mini" src="assets/bat.svg" alt="" aria-hidden="true" />
-      <span class="brand-name">Niorze</span>
-    </a>
-    <nav class="nav-links">
-      <a href="index.html#about">About</a>
-      <a href="works.html" class="active">Works</a>
-      <a href="index.html#pricing">Pricing</a>
-      <a href="index.html#bundles">Bundles</a>
-      <a href="index.html#rules">Terms</a>
-      <a href="index.html#contacts">Contact</a>
-    </nav>
-    <button class="lang-toggle" id="langToggle" aria-label="Language">
-      <span class="lang-on">RU</span><span class="lang-sep">·</span><span class="lang-off">EN</span>
-    </button>
-  </div>
-</header>
-
-<section class="section">
-  <div class="section-inner">
-    <div class="section-head">
-      <span class="eyebrow"><i data-lucide="layout-grid" class="eyebrow-ic"></i>Works</span>
-      <span class="eyebrow eyebrow-dim">09 BRANDS</span>
-    </div>
-    <h2 class="h2">
-      <span data-i18n="worksAll.t1">Все</span>
-      <span class="h2-dim" data-i18n="worksAll.t2">работы.</span>
-    </h2>
-    <p class="prose prose-dim prose-sm" data-i18n="worksAll.sub">
-      Портфолио по брендам. Листай стрелками, кликни на картинку — откроется в полном размере.
-    </p>
-    <div id="brandCarousels"></div>
-
-    <div class="works-all-row">
-      <a class="btn btn-ghost" href="index.html">
-        <span class="btn-label" data-i18n="worksAll.back">← На главную</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="footer-mega">NIORZE</div>
-  <div class="section-inner footer-grid">
-    <div>
-      <div class="brand">
-        <img class="bat-mini" src="assets/bat.svg" alt="" />
-        <span class="brand-name">Niorze</span>
-      </div>
-      <p class="footer-tag" data-i18n="footer.tag">UI&UX for gaming projects.</p>
-    </div>
-    <div class="footer-col">
-      <div class="footer-ttl">Links</div>
-      <a href="https://t.me/niorze" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://discord.gg/bgPWrNwfbj" target="_blank" rel="noopener">Discord</a>
-    </div>
-    <div class="footer-col">
-      <div class="footer-ttl">Legal</div>
-      <p class="footer-small" data-i18n="footer.rights">© 2026 Niorze · @niorze. Все права защищены.</p>
-    </div>
-  </div>
-</footer>
-
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close">
-    <i data-lucide="x"></i>
-  </button>
-  <div class="lightbox-content" id="lightboxContent"></div>
-</div>
-
-<script src="script.js?v=32"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f5f7">
+<title>Работы | Niorze</title>
+<meta name="description" content="Портфолио Niorze. Интерфейсы для игровых проектов, логотипы, баннеры и анимация.">
+<link rel="icon" href="assets/bat.svg"><link rel="stylesheet" href="styles.css">
+<script src="projects.js" defer></script><script src="script.js" defer></script></head>
+<body id="top" class="archive">
+<header class="wrap"><a href="index.html#top" class="brand" aria-label="Niorze"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="22" viewBox="12 136 488 240" aria-hidden="true"><path fill="currentColor" d="M15.8906 146.736C15.8906 146.736 106.557 125.402 170.557 168.069C170.557 168.069 181.224 248.069 223.891 248.069V210.736C223.891 210.736 234.557 232.069 255.891 232.069C277.224 232.069 287.891 210.736 287.891 210.736V248.069C330.557 248.069 341.224 168.069 341.224 168.069C405.224 125.402 495.891 146.736 495.891 146.736C453.224 168.069 447.891 242.736 447.891 242.736C362.557 242.736 362.557 312.069 362.557 312.069C255.891 290.736 255.891 370.736 255.891 370.736C255.891 370.736 255.891 290.736 149.224 312.069C149.224 312.069 149.224 242.736 63.8906 242.736C63.8906 242.736 58.5573 168.069 15.8906 146.736Z"/></svg></a>
+<nav id="links"><a href="works.html"><span lang="ru">Работы</span><span lang="en">Work</span></a><a href="index.html#about"><span lang="ru">Обо мне</span><span lang="en">About</span></a><a href="index.html#pricing"><span lang="ru">Цены</span><span lang="en">Pricing</span></a><a href="index.html#rules"><span lang="ru">Условия</span><span lang="en">Terms</span></a><a class="mobile-link" href="#contacts"><span lang="ru">Контакты</span><span lang="en">Contact</span></a></nav>
+<div class="tools"><button id="theme" aria-pressed="false" aria-label="Тёмная тема / Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0Z"/></svg></button><button id="langToggle" aria-label="RU / EN"><span lang="ru">RU</span><span lang="en">EN</span></button><button id="menu" aria-label="Меню / Menu" aria-controls="links" aria-expanded="false"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+</header><main><section class="wrap catalog"><a class="more" href="index.html#top"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span lang="ru">На главную</span><span lang="en">Home</span></a>
+<h1><span lang="ru">Все работы</span><span lang="en">All projects</span></h1><div class="filters"><button data-filter="all" aria-pressed="true"><span lang="ru">Все</span><span lang="en">All</span></button><button data-filter="ui" aria-pressed="false"><span lang="ru">Интерфейсы</span><span lang="en">Interfaces</span></button><button data-filter="logo" aria-pressed="false"><span lang="ru">Логотипы</span><span lang="en">Logos</span></button><button data-filter="banner" aria-pressed="false"><span lang="ru">Баннеры</span><span lang="en">Banners</span></button></div>
+</section><div class="wrap gallery" id="brandCarousels"><a class="project" data-group="0" data-index="0" data-kind="ui" href="assets/portfolio/hide-hide-gui-dark-solid.webp"><div class="cover "><img width="3840" height="2160" src="assets/thumb/hide-hide-gui-dark-solid.webp" alt="Hide — GUI - Dark - Solid" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Hide</h2><span><span lang="ru">Игровой интерфейс</span><span lang="en">Game UI</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="2" data-index="0" data-kind="ui logo banner" href="assets/portfolio/resense-resense-loader-horizontal-home-01.webp"><div class="cover "><img width="1920" height="1080" src="assets/thumb/resense-resense-loader-horizontal-home-01.webp" alt="Resense — Loader - Horizontal - Home 01" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Resense</h2><span><span lang="ru">Лаунчер и айдентика</span><span lang="en">Launcher and identity</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="7" data-index="0" data-kind="logo" href="assets/portfolio/maple-logo-maple-logo-3d-logo.webp"><div class="cover square"><img width="1080" height="1080" src="assets/thumb/maple-logo-maple-logo-3d-logo.webp" alt="Maple Logo — 3D Logo" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Maple Logo</h2><span><span lang="ru">3D-логотип</span><span lang="en">3D logo</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="1" data-index="2" data-kind="ui" href="assets/portfolio/morph-morph-main-menu.webp"><div class="cover "><img width="3840" height="2160" src="assets/thumb/morph-morph-main-menu.webp" alt="Morph — Main Menu" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Morph</h2><span><span lang="ru">Интерфейс и меню</span><span lang="en">UI and menus</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="8" data-index="0" data-kind="logo" href="assets/portfolio/s-logo-s-logo-3d-logo.webp"><div class="cover square"><img width="1024" height="1024" src="assets/thumb/s-logo-s-logo-3d-logo.webp" alt="S Logo — 3D Logo" loading="lazy" decoding="async"></div><div class="caption"><div><h2>S Logo</h2><span><span lang="ru">Логотип и анимация</span><span lang="en">Logo and motion</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="3" data-index="0" data-kind="ui" href="assets/portfolio/trigger-trigger-gui-dark.webp"><div class="cover "><img width="1920" height="1080" src="assets/thumb/trigger-trigger-gui-dark.webp" alt="Trigger — GUI - Dark" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Trigger</h2><span><span lang="ru">Интерфейс и темы</span><span lang="en">UI and themes</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="12" data-index="0" data-kind="ui" href="assets/portfolio/silex-silex-main-menu.webp"><div class="cover "><img width="5120" height="2880" src="assets/thumb/silex-silex-main-menu.webp" alt="Silex — Main Menu" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Silex</h2><span><span lang="ru">Главное меню</span><span lang="en">Main menu</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="10" data-index="1" data-kind="banner" href="assets/portfolio/pouch-pouch-promo-banner.webp"><div class="cover "><img width="3840" height="1920" src="assets/thumb/pouch-pouch-promo-banner.webp" alt="Pouch — Promo Banner" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Pouch</h2><span><span lang="ru">Баннеры</span><span lang="en">Banners</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="4" data-index="0" data-kind="ui" href="assets/portfolio/body-body-gui.webp"><div class="cover "><img width="3840" height="2160" src="assets/thumb/body-body-gui.webp" alt="Body — GUI" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Body</h2><span><span lang="ru">Игровой интерфейс</span><span lang="en">Game UI</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="6" data-index="0" data-kind="logo" href="assets/portfolio/depression-depression-3d-logo.webp"><div class="cover square"><img width="1024" height="1024" src="assets/thumb/depression-depression-3d-logo.webp" alt="Depression — 3D Logo" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Depression</h2><span><span lang="ru">3D-логотип</span><span lang="en">3D logo</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="5" data-index="0" data-kind="ui" href="assets/portfolio/claymore-claymore-hud.webp"><div class="cover "><img width="3840" height="2160" src="assets/thumb/claymore-claymore-hud.webp" alt="Claymore — HUD" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Claymore</h2><span><span lang="ru">Игровой HUD</span><span lang="en">Game HUD</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="13" data-index="0" data-kind="ui" href="assets/portfolio/metaware-metaware-hud-and-gui.webp"><div class="cover "><img width="3840" height="2160" src="assets/thumb/metaware-metaware-hud-and-gui.webp" alt="Metaware — HUD and GUI" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Metaware</h2><span><span lang="ru">Игровой интерфейс</span><span lang="en">Game UI</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="9" data-index="0" data-kind="banner" href="assets/portfolio/niorze-niorze-banner-ui-and-ux.webp"><div class="cover "><img width="4800" height="2000" src="assets/thumb/niorze-niorze-banner-ui-and-ux.webp" alt="Niorze — Banner - UI and UX" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Niorze</h2><span><span lang="ru">Баннеры</span><span lang="en">Banners</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="11" data-index="0" data-kind="ui" href="assets/portfolio/minced-minced-minecraft-hud-and-gui.webp"><div class="cover "><img width="3840" height="2160" src="assets/thumb/minced-minced-minecraft-hud-and-gui.webp" alt="Minced — Minecraft HUD and GUI" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Minced</h2><span><span lang="ru">Игровой интерфейс</span><span lang="en">Game UI</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="17" data-index="0" data-kind="logo" href="assets/portfolio/pure-pure-3d-logo.webp"><div class="cover square"><img width="1024" height="1024" src="assets/thumb/pure-pure-3d-logo.webp" alt="Pure — 3D Logo" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Pure</h2><span><span lang="ru">Логотип и 3D</span><span lang="en">Logo and 3D</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="14" data-index="0" data-kind="ui" href="assets/portfolio/explosion-explosion-hud-and-gui.webp"><div class="cover "><img width="2000" height="1125" src="assets/thumb/explosion-explosion-hud-and-gui.webp" alt="Explosion — HUD and GUI" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Explosion</h2><span><span lang="ru">Игровой интерфейс</span><span lang="en">Game UI</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="15" data-index="0" data-kind="ui" href="assets/portfolio/polar-gui.webp"><div class="cover "><img width="3840" height="2160" src="assets/thumb/polar-gui.webp" alt="Polar — Gui" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Polar</h2><span><span lang="ru">Игровой интерфейс</span><span lang="en">Game UI</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a><a class="project" data-group="16" data-index="0" data-kind="ui" href="assets/portfolio/twix-twix-gui.webp"><div class="cover "><img width="3840" height="2160" src="assets/thumb/twix-twix-gui.webp" alt="Twix — GUI" loading="lazy" decoding="async"></div><div class="caption"><div><h2>Twix</h2><span><span lang="ru">Игровой интерфейс</span><span lang="en">Game UI</span></span></div><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a></div></main><footer id="contacts"><div class="wrap">
+<div class="split"><div><h2><span lang="ru">Обсудим проект?</span><span lang="en">Have a project?</span></h2><a class="primary" href="https://t.me/niorze_agent" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.8 4.3c.4-1.6-.6-2-1.8-1.5L2.1 9.7c-1.3.5-1.3 1.3-.2 1.7l4.6 1.5 10.7-6.7c.5-.3.9-.1.5.3l-8.6 7.8-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.9Z"/></svg><span lang="ru">Написать в Telegram</span><span lang="en">Message on Telegram</span></a></div>
+<div class="socials"><a href="https://t.me/niorze" target="_blank" rel="noopener noreferrer" class="line"><span><span lang="ru">Личный Telegram</span><span lang="en">Direct message</span></span><span>@niorze</span><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://t.me/niorze_agent" target="_blank" rel="noopener noreferrer" class="line"><span><span lang="ru">Заказать проект</span><span lang="en">Order bot</span></span><span>@niorze_agent</span><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://t.me/nrz_dsgn" target="_blank" rel="noopener noreferrer" class="line"><span><span lang="ru">Канал</span><span lang="en">Channel</span></span><span>@nrz_dsgn</span><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://discord.gg/bgPWrNwfbj" target="_blank" rel="noopener noreferrer" class="line"><span>Discord</span><span>discord.gg/bgPWrNwfbj</span><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
+<div class="foot"><span>© 2026 Niorze</span><a href="#top"><span lang="ru">Наверх</span><span lang="en">Back to top</span><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></div></div></footer>
+<dialog id="lightbox" aria-labelledby="projectTitle"><div class="viewer">
+<div class="viewer-head"><h2 id="projectTitle"></h2><span id="counter"></span><button id="lightboxClose" aria-label="Закрыть / Close" autofocus><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="stage"><div id="lightboxContent"></div></div>
+<div class="viewer-foot"><button id="prev" aria-label="Назад / Previous"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><div id="choices"></div><button id="next" aria-label="Вперёд / Next"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div>
+</div></dialog></body></html>

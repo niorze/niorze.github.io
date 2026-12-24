@@ -1,432 +1,182 @@
-// ============================================================
-// NIORZE — v4 (calm, pro, no jittery animations)
-// ============================================================
-
-// ---------- i18n ----------
-const i18n = {
-  ru: {
-    'meta.status': 'Принимаю заказы',
-    'hero.sub1': 'Design',
-    'hero.sub2': 'studio.',
-    'hero.lede': 'UI/UX для игровых проектов — чистая композиция, продуманная иерархия, 0% шума.',
-    'hero.cta1': 'Начать проект',
-    'hero.cta2': 'Смотреть работы',
-    'about.t1': 'Дизайн,',
-    'about.t2': 'который работает.',
-    'about.p1': 'Делаю интерфейсы для игровых проектов: HUD, GUI, Main Menu, Alt Manager. Чистая композиция, продуманная иерархия, никаких лишних элементов.',
-    'about.p2': 'Работаю по чёткому ТЗ, передаю в Figma, при необходимости переношу в код. 1–3 дня в среднем на задачу.',
-    'works.t1': 'Мои',
-    'works.t2': 'работы.',
-    'works.all': 'Смотреть все работы',
-    'works.cat.hud': 'HUD',
-    'works.cat.gui': 'GUI',
-    'works.cat.mm': 'Main Menu',
-    'works.cat.alt': 'Alt Manager',
-    'works.cat.logo': 'Logotype',
-    'pricing.t1': 'Прозрачный',
-    'pricing.t2': 'прайс.',
-    'price.mainmenu': 'Main Menu',
-    'price.altmanager': 'Alt Manager',
-    'price.avatar': 'Аватарка',
-    'price.banner': 'Баннер',
-    'price.animation': 'Анимация',
-    'price.logotype': 'Логотип',
-    'price.note': '* Финальная цена формируется после изучения ТЗ. Сложность напрямую влияет на итоговую сумму.',
-    'bundles.t1': 'Готовые',
-    'bundles.t2': 'наборы.',
-    'bundles.sub': 'Собранные пакеты услуг с выгодой до 15%.',
-    'rules.t1': 'Условия',
-    'rules.t2': 'работы.',
-    'rules.sub': 'Оформляя заказ, вы автоматически соглашаетесь с условиями ниже.',
-    'contacts.t1': 'Готов',
-    'contacts.t2': 'обсудить',
-    'contacts.t3': 'ваш проект.',
-    'contacts.channel': 'TG канал',
-    'contacts.bot': 'Бот для заказов',
-    'contacts.direct': 'Личка',
-    'footer.tag': 'UI/UX для игровых проектов.',
-    'footer.rights': '© 2026 Niorze · @niorze. Все права защищены.',
-    'work.k': 'Проект',
-    'bundle.save': 'экономия',
-    'bundle.bundle': 'Bundle',
-  },
-  en: {
-    'meta.status': 'Available for new projects',
-    'hero.sub1': 'Design',
-    'hero.sub2': 'studio.',
-    'hero.lede': 'UI/UX for gaming projects — clean composition, considered hierarchy, zero noise.',
-    'hero.cta1': 'Start a project',
-    'hero.cta2': 'See works',
-    'about.t1': 'Design',
-    'about.t2': 'that works.',
-    'about.p1': 'I design interfaces for gaming projects: HUD, GUI, Main Menu, Alt Manager. Clean composition, considered hierarchy, nothing extra.',
-    'about.p2': 'I work from a clear brief, deliver via Figma, port to code when needed. 1–3 days on average per task.',
-    'works.t1': 'My',
-    'works.t2': 'works.',
-    'works.all': 'View all works',
-    'works.cat.hud': 'HUD',
-    'works.cat.gui': 'GUI',
-    'works.cat.mm': 'Main Menu',
-    'works.cat.alt': 'Alt Manager',
-    'works.cat.logo': 'Logotype',
-    'pricing.t1': 'Transparent',
-    'pricing.t2': 'pricing.',
-    'price.mainmenu': 'Main Menu',
-    'price.altmanager': 'Alt Manager',
-    'price.avatar': 'Avatar',
-    'price.banner': 'Banner',
-    'price.animation': 'Animation',
-    'price.logotype': 'Logotype',
-    'price.note': '* Final price is set after reviewing the brief. Complexity directly affects the total.',
-    'bundles.t1': 'Pre-made',
-    'bundles.t2': 'bundles.',
-    'bundles.sub': 'Pre-made packages with up to 15% off.',
-    'rules.t1': 'Terms',
-    'rules.t2': 'of work.',
-    'rules.sub': 'By placing an order you agree to the terms below.',
-    'contacts.t1': 'Ready to',
-    'contacts.t2': 'discuss',
-    'contacts.t3': 'your project.',
-    'contacts.channel': 'TG Channel',
-    'contacts.bot': 'Order Bot',
-    'contacts.direct': 'Direct',
-    'footer.tag': 'UI/UX for gaming projects.',
-    'footer.rights': '© 2026 Niorze · @niorze. All rights reserved.',
-    'work.k': 'Project',
-    'bundle.save': 'save',
-    'bundle.bundle': 'Bundle',
-  }
-};
-
-function applyLang(lang) {
-  document.documentElement.setAttribute('data-lang', lang);
-  document.documentElement.setAttribute('lang', lang);
-  const dict = i18n[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key] !== undefined) el.textContent = dict[key];
-  });
-  renderBundles(lang);
-  renderRules(lang);
-  renderWorks(lang);
-  renderBrandCarousels();
-  try { localStorage.setItem('niorze.lang', lang); } catch(e) {}
+'use strict';
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const tr=(a,b)=>root.lang==='ru'?a:b;
+function language(lang){
+  root.lang=lang==='en'?'en':'ru';
+  document.title=$('worksGrid')?tr('Niorze | Игровые интерфейсы и графика','Niorze | Game UI and graphics'):tr('Работы — Niorze','Work — Niorze');
+  try{localStorage.setItem('niorze.lang',root.lang)}catch{}
 }
-
-document.getElementById('langToggle').addEventListener('click', () => {
-  const cur = document.documentElement.getAttribute('data-lang') || 'ru';
-  applyLang(cur === 'ru' ? 'en' : 'ru');
+try{language(localStorage.getItem('niorze.lang'))}catch{}
+$('langToggle').onclick=()=>language(tr('en','ru'));
+const menu=$('menu');
+function hideNav(){menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target))hideNav()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){hideNav();menu.focus()}});
+const filters=document.querySelectorAll('[data-filter]');
+filters.forEach(b=>b.onclick=()=>{
+ filters.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.catalog-items .project, #brandCarousels .project').forEach(p=>{
+   p.hidden=b.dataset.filter!=='all'&&!p.dataset.kind.split(' ').includes(b.dataset.filter);
+   if(p.dataset.group==='2'){
+     const idx=({logo:5,banner:1})[b.dataset.filter]||0;
+     const w=projects[2].works[idx];p.dataset.index=idx;p.href=w.img;
+     const img=p.querySelector('img');img.src=w.thumb;img.alt='Resense — '+w.title;
+   }
+ });
 });
-
-// ---------- MARQUEE AUTO-FILL ----------
-const marqueeItems = ['HUD','GUI','Main Menu','Alt Manager','Logotype','Animation','Design → Code'];
-function initMarquee() {
-  const track = document.getElementById('marqueeTrack');
-  if (!track) return;
-  const buildOne = () => marqueeItems.map(w => `<span>${w}</span><span class="sep">✦</span>`).join('');
-  // 4 copies — covers wide screens, animation shifts by 50%
-  track.innerHTML = buildOne() + buildOne() + buildOne() + buildOne();
+const modal=$('lightbox'),content=$('lightboxContent'),choices=$('choices');
+let project,index,opener;
+const names={'Dark':'Тёмная','Light':'Светлая','Transparent':'Прозрачный','Solid':'Сплошной','Friends':'Друзья','Configs':'Конфигурации','Waypoints':'Метки','Theme Manager':'Редактор тем','Logo Animation':'Анимация логотипа','3D Logo':'3D-логотип','Main Menu':'Главное меню','Accounts':'Аккаунты','Loading Screen':'Загрузка','Logo':'Логотип','Banner':'Баннер','Loader':'Лаунчер','Horizontal':'Горизонтальный','Vertical':'Вертикальный','Home 01':'Главная 1','Home 02':'Главная 2','Home':'Главная','Sign In':'Вход','Update Banner 01':'Обновление 1','Update Banner 02':'Обновление 2','News Banner':'Новости','Promo Banner':'Промо','Purchase Banner':'Покупка'};
+const translate=t=>t.split(' - ').map(n=>tr(names[n]||n,n)).join(' — ');
+function select(field,label,list,value,change){
+ let el=document.createElement('select');el.id=field;el.setAttribute('aria-label',label);
+ list.forEach(([text,id])=>el.add(new Option(text,id)));el.value=value;
+ el.onchange=()=>change(el.value);choices.append(el)
 }
-
-// ---------- DATA ----------
-const bundles = [
-  { name: 'Basic',    items: [['HUD','Design'],['GUI','Design']], role: 'BUYER',       old: 1600, now: 1400 },
-  { name: 'Basic+',   items: [['HUD','Design & Code'],['GUI','Design & Code']], role: 'BUYER+', old: 4000, now: 3400 },
-  { name: 'Pro',      items: [['HUD','Design'],['GUI','Design'],['Main Menu','Design'],['Alt Manager','Design']], role: 'PRO BUYER', old: 2800, now: 2400 },
-  { name: 'Pro+',     items: [['HUD','D & C'],['GUI','D & C'],['Main Menu','D & C'],['Alt Manager','D & C']], role: 'PRO BUYER+', old: 7200, now: 6000 },
-  { name: 'Graphic',  items: [['Avatar',''],['Banner',''],['Animation',''],['Logotype','']], role: 'GRAPHIC BUYER', old: 1100, now: 900 },
-  { name: 'Apex',     featured: true, items: [['Interface pack','Design'],['Graphics pack','Design']], role: 'APEX BUYER', old: 3900, now: 3100 },
-  { name: 'Apex+',    featured: true, items: [['Interface pack','Design + Code'],['Graphics pack','Design']], role: 'APEX BUYER+', old: 8300, now: 7200 },
-];
-
-const rulesData = {
-  ru: [
-    ['01','Сроки','Среднее время выполнения — 1–3 дня. Точные сроки зависят от объёма и очереди. Сб и Вс — выходные, возможны исключения.'],
-    ['02','Техническое задание','Работа начинается только после заполнения ТЗ по форме. Без ТЗ — старта нет.'],
-    ['03','Стоимость','Финальная цена формируется после изучения ТЗ. Сложность проекта напрямую влияет на итоговую сумму.'],
-    ['04','Вне ТЗ','Всё, что не указано в задании, обсуждается и оплачивается отдельно.'],
-    ['05','Формат сдачи','Готовый дизайн передаётся ссылкой на проект в Figma. Логотип и аватарка — две разные услуги.'],
-    ['06','Перенос в код','Код пишется на базе готового решения. Если нужных элементов нет — стоимость переноса увеличивается.'],
-    ['07','Оплата и возврат','Стандарт — 100% предоплата. Возможна предоплата 50%. Возврат средств не предусмотрен.'],
-    ['08','Способы оплаты','Карта / СБП / криптовалюта.'],
-    ['09','Общение','Общаемся уважительно и по делу. Неадекватное поведение — отмена заказа без возврата.'],
-    ['10','Правки','Правки в течение нескольких дней после сдачи — бесплатно. Крупные изменения — оплачиваются отдельно.'],
-  ],
-  en: [
-    ['01','Timeline','Average turnaround — 1–3 days. Timing depends on scope and queue. Sat/Sun are days off, exceptions possible.'],
-    ['02','Brief','Work starts only after the brief form is filled. No brief — no start.'],
-    ['03','Pricing','Final price is set after reviewing the brief. Project complexity directly affects the total.'],
-    ['04','Out of scope','Anything not in the brief is discussed and paid for separately.'],
-    ['05','Delivery','Final design is delivered as a Figma project link. Logo and avatar are two separate services.'],
-    ['06','Design to code','Code is written on top of an existing solution. Missing base elements increase the porting price.'],
-    ['07','Payment & refunds','Standard — 100% prepaid. 50% prepaid possible. Refunds are not provided.'],
-    ['08','Payment methods','Card / SBP / crypto.'],
-    ['09','Communication','Respectful and to the point. Inadequate behaviour — order cancelled without refund.'],
-    ['10','Revisions','Revisions within a few days after delivery — free. Major changes — paid separately.'],
-  ]
-};
-
-// Homepage: 5 featured works (one per brand)
-const works = [
-  { title: 'Niorze',    tag: 'UI/UX · Branding',  img: 'assets/works/niorze-brand-2.png',    span: 7 },
-  { title: 'Pouch',     tag: 'Branding',          img: 'assets/works/pouch-1.png',           span: 5 },
-  { title: 'Minced',    tag: 'HUD + GUI',         img: 'assets/works/minced-mc-hud-gui.png', span: 4 },
-  { title: 'Silex',     tag: 'Main Menu',         img: 'assets/works/silex-menu.png',        span: 4 },
-  { title: 'Metaware',  tag: 'HUD + GUI',         img: 'assets/works/metaware-hud-gui.png',  span: 4 },
-];
-
-// Works page: grouped by brand, horizontal carousel per brand
-const brandGroups = [
-  { name: 'Niorze', tag: 'UI/UX · Branding', works: [
-    { img: 'assets/works/niorze-brand-2.png', title: 'Welcome Back' },
-    { img: 'assets/works/niorze-brand-1.png', title: 'Information' },
-  ]},
-  { name: 'Pouch', tag: 'Branding · Banners', works: [
-    { img: 'assets/works/pouch-1.png', title: '1.21.11 Update' },
-    { img: 'assets/works/pouch-2.png', title: 'Banner · 02' },
-    { img: 'assets/works/pouch-3.png', title: 'Banner · 03' },
-    { img: 'assets/works/pouch-4.png', title: 'Banner · 04' },
-    { img: 'assets/works/pouch-5.png', title: 'Banner · 05' },
-  ]},
-  { name: 'Minced', tag: 'HUD · GUI', works: [
-    { img: 'assets/works/minced-mc-hud-gui.png', title: 'Minecraft HUD + GUI' },
-    { img: 'assets/works/minced-mc-hud.png',     title: 'Minecraft HUD' },
-    { img: 'assets/works/minced-cs2-hud.png',    title: 'CS2 HUD' },
-  ]},
-  { name: 'Silex', tag: 'UI · Full set', works: [
-    { img: 'assets/works/silex-menu.png',      title: 'Main Menu' },
-    { img: 'assets/works/silex-loading.png',   title: 'Loading Screen' },
-    { img: 'assets/works/silex-accounts.png',  title: 'Alt Manager' },
-  ]},
-  { name: 'Metaware', tag: 'HUD · GUI', works: [
-    { img: 'assets/works/metaware-hud-gui.png', title: 'HUD + GUI' },
-    { img: 'assets/works/metaware-hud.png',     title: 'HUD' },
-  ]},
-  { name: 'Explosion', tag: 'HUD · GUI', works: [
-    { img: 'assets/works/explosion-hud-gui.webp', title: 'HUD + GUI' },
-    { img: 'assets/works/explosion-hud.webp',     title: 'HUD' },
-  ]},
-  { name: 'Polar', tag: 'GUI', works: [
-    { img: 'assets/works/polar-gui.webp', title: 'Full GUI' },
-  ]},
-  { name: 'Twix', tag: 'GUI', works: [
-    { img: 'assets/works/twix-gui.png', title: 'GUI' },
-  ]},
-  { name: 'Pure', tag: 'Design', works: [
-    { img: 'assets/works/pure-1.png', title: 'Design' },
-  ]},
-];
-
-// ---------- RENDER ----------
-function renderBundles(lang) {
-  const el = document.getElementById('bundlesGrid'); if (!el) return;
-  const d = i18n[lang];
-  el.innerHTML = bundles.map((b, i) => {
-    const save = Math.round((1 - b.now / b.old) * 100);
-    return `
-    <article class="bundle-card${b.featured ? ' bundle-featured' : ''}">
-      <div class="bundle-head">
-        <div>
-          <div class="bundle-kind">${d['bundle.bundle']} · ${String(i+1).padStart(2,'0')}</div>
-          <h3 class="bundle-name">${b.name}</h3>
-        </div>
-        ${b.featured ? `<span class="bundle-badge">${b.name === 'Apex+' ? 'Top' : 'Hot'}</span>` : ''}
-      </div>
-      <ul class="bundle-list">
-        ${b.items.map(([l, t]) => `<li><span>${l}</span>${t ? `<code>${t}</code>` : ''}</li>`).join('')}
-      </ul>
-      <div class="bundle-role">role · ${b.role.toLowerCase()}</div>
-      <div class="bundle-foot">
-        <div class="bundle-price">
-          <span class="old">${b.old}₽</span>
-          <span class="new">${b.now}₽</span>
-        </div>
-        <span class="bundle-save">${d['bundle.save']} ${save}%</span>
-      </div>
-    </article>`;
-  }).join('');
-  bindCardCursor('.bundle-card');
-}
-
-function renderRules(lang) {
-  const el = document.getElementById('rulesGrid'); if (!el) return;
-  el.innerHTML = rulesData[lang].map(([n, t, b]) => `
-    <article class="rule-card">
-      <div class="rule-num">${n}</div>
-      <div>
-        <h3 class="rule-title">${t}</h3>
-        <p class="rule-body">${b}</p>
-      </div>
-    </article>
-  `).join('');
-}
-
-function renderWorks(lang) {
-  const el = document.getElementById('worksGrid'); if (!el) return;
-  el.innerHTML = works.map((w, i) => `
-    <div class="work-card" data-idx="${i}" style="--span:${w.span}">
-      <img class="work-img" src="${w.img}" alt="${w.title} — ${w.tag}" loading="lazy" />
-      <div class="work-overlay">
-        <div class="work-meta-row">
-          <span class="work-tag">${w.tag}</span>
-          <span class="work-arrow"><i data-lucide="arrow-up-right"></i></span>
-        </div>
-        <h3 class="work-title">${w.title}</h3>
-      </div>
-    </div>
-  `).join('');
-  const cnt = document.getElementById('worksCount');
-  if (cnt) cnt.textContent = String(works.length).padStart(2,'0');
-  el.querySelectorAll('.work-card').forEach(card => {
-    card.addEventListener('click', (e) => {
-      e.preventDefault();
-      const idx = parseInt(card.dataset.idx, 10);
-      openLightboxImage(works[idx]);
-    });
+function render(){
+ let previousFocus=choices.contains(document.activeElement)?document.activeElement.id:null;
+ const w=project.works[index],count=project.works.length;
+ $('counter').textContent=(index+1)+' / '+count;
+ $('projectTitle').textContent=project.name;
+ $('prev').hidden=$('next').hidden=count<2;
+ const media=document.createElement(w.video?'video':'img');
+ if(w.video){media.poster=project.works[0].thumb;media.controls=true;media.playsInline=true;media.autoplay=true;media.muted=true;media.loop=!matchMedia('(prefers-reduced-motion: reduce)').matches}
+ else{
+  media.alt=project.name+' — '+translate(w.title);
+  media.title=tr('Нажмите для увеличения','Click to zoom');
+  media.tabIndex=0;
+  media.onclick=e=>{
+    const rect=media.getBoundingClientRect(),scale=Math.min(rect.width/w.w,rect.height/w.h);
+    const x=(e.clientX-rect.x-rect.width/2)/scale+w.w/2,y=(e.clientY-rect.y-rect.height/2)/scale+w.h/2;
+    if(content.classList.toggle('zoom')){
+     content.scrollLeft=(e.detail?x/w.w:.5)*media.clientWidth-rect.width/2;
+     content.scrollTop=(e.detail?y/w.h:.5)*media.clientHeight-rect.height/2;
+    }
+  };
+  media.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();media.click()}};
+ }
+ media.onerror=()=>{if(media.isConnected){const a=document.createElement('a');a.textContent=tr('Открыть файл отдельно','Open file directly');a.href=w.original||w.img;content.replaceChildren(a)}};
+ media.src=w.img;content.classList.remove('zoom');content.replaceChildren(media);choices.replaceChildren();
+ if(project.name==='Hide'||project.name==='Trigger'){
+  const parts=w.title.split(' - '), sets=project.works.map(item=>item.title.split(' - '));
+  parts.forEach((v,i)=>{
+   let opts=[...new Set(sets.map(row=>row[i]))];
+   const change=next=>{let key=parts.slice();key[i]=next;let idx=project.works.findIndex(item=>item.title===key.join(' - '));if(idx!==-1){index=idx;render()}};
+   if(!i){select('screen',tr('Экран','Screen'),opts.map(o=>[translate(o),o]),v,change);return}
+   const b=document.createElement('button');b.id='option'+i;
+   b.textContent=i===1?tr('Светлая тема','Light theme'):tr('Прозрачность','Transparency');
+   b.setAttribute('aria-pressed',v===opts[1]);b.onclick=()=>change(v===opts[0]?opts[1]:opts[0]);choices.append(b);
   });
-  renderIcons();
+ }else if(count>1){
+   select('frame',tr('Работа','Work'),project.works.map((item,i)=>[translate(item.title),i]),index,v=>{index=Number(v);render()});
+ }else{const s=document.createElement('span');s.textContent=translate(w.title);choices.append(s)}
+ if(previousFocus)$(previousFocus)?.focus({preventScroll:true});
+}
+function slide(step){index=(index+step+project.works.length)%project.works.length;render()}
+$('prev').onclick=()=>slide(-1);$('next').onclick=()=>slide(1);
+$('lightboxClose').onclick=()=>modal.close();
+modal.onclose=()=>{content.replaceChildren();opener?.focus({preventScroll:true})};
+modal.onkeydown=e=>{if(e.target.matches('select,video')||content.classList.contains('zoom'))return;
+ if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1)};
+let startX,startY;
+content.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
+content.addEventListener('touchend',e=>{if(e.touches.length||content.classList.contains('zoom')||e.target.matches('video'))return;
+ const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+ if(Math.abs(dx)>Math.max(58,Math.abs(dy)*1.5))slide(dx<0?1:-1)
+},{passive:true});
+document.querySelectorAll('[data-group]').forEach(el=>el.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();opener=el;project=projects[+el.dataset.group];index=+el.dataset.index;
+ render();modal.showModal();
+}));
+
+const sample=document.querySelector('.sample');
+if(sample){
+ const showExample=el=>{
+   const w=projects[el.dataset.group].works[el.dataset.index];
+   const image=new Image();image.alt='';image.src=w.video?projects[el.dataset.group].works[0].thumb:w.thumb;
+   sample.replaceChildren(image);sample.classList.add('active');
+ };
+ for(const el of document.querySelectorAll('.services button')){
+   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showExample(el)});
+   el.addEventListener('focus',()=>showExample(el));
+   for(const event of ['pointerleave','blur'])el.addEventListener(event,()=>sample.classList.remove('active'));
+ }
 }
 
-// Works.html: carousel grid grouped by brand
-function renderBrandCarousels() {
-  const el = document.getElementById('brandCarousels'); if (!el) return;
-  el.innerHTML = brandGroups.map((g, gi) => `
-    <section class="brand-row" data-brand="${gi}" data-idx="0">
-      <div class="brand-head">
-        <div>
-          <div class="brand-row-tag">${g.tag}</div>
-          <h2 class="brand-row-name">${g.name}</h2>
-        </div>
-        <div class="brand-nav">
-          <span class="brand-counter"><span class="cur">01</span> <span class="sep">/</span> <span class="total">${String(g.works.length).padStart(2,'0')}</span></span>
-          <button class="brand-arrow" data-dir="-1" ${g.works.length < 2 ? 'disabled' : ''} aria-label="Previous"><i data-lucide="arrow-left"></i></button>
-          <button class="brand-arrow" data-dir="1" ${g.works.length < 2 ? 'disabled' : ''} aria-label="Next"><i data-lucide="arrow-right"></i></button>
-        </div>
-      </div>
-      <div class="brand-stage">
-        ${g.works.map((w, wi) => `
-          <figure class="brand-slide${wi === 0 ? ' active' : ''}" data-slide="${wi}">
-            <img src="${w.img}" alt="${g.name} — ${w.title}" loading="lazy" />
-            <figcaption>${w.title}</figcaption>
-          </figure>
-        `).join('')}
-      </div>
-    </section>
-  `).join('');
-
-  // Bind arrows
-  el.querySelectorAll('.brand-row').forEach(row => {
-    const slides = row.querySelectorAll('.brand-slide');
-    const curEl  = row.querySelector('.brand-counter .cur');
-    const update = (newIdx) => {
-      const total = slides.length;
-      const idx = (newIdx + total) % total;
-      row.dataset.idx = idx;
-      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-      if (curEl) curEl.textContent = String(idx + 1).padStart(2, '0');
-    };
-    row.querySelectorAll('.brand-arrow').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const dir = parseInt(btn.dataset.dir, 10);
-        update(parseInt(row.dataset.idx, 10) + dir);
-      });
-    });
-    // Click image → lightbox
-    slides.forEach((fig, i) => {
-      fig.addEventListener('click', () => {
-        const g = brandGroups[parseInt(row.dataset.brand, 10)];
-        openLightboxImage({
-          img: g.works[i].img,
-          title: `${g.name} — ${g.works[i].title}`,
-          tag: g.tag,
-        });
-      });
-    });
-    // Keyboard nav
-    row.tabIndex = 0;
-    row.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') update(parseInt(row.dataset.idx, 10) - 1);
-      if (e.key === 'ArrowRight') update(parseInt(row.dataset.idx, 10) + 1);
-    });
-  });
-
-  renderIcons();
+const deck=Array.from(document.querySelectorAll('.slide'));
+let active=0, dark=false;
+function syncTheme(value){
+ dark=value;
+ root.dataset.theme=value?'dark':'light';
+ $('theme').setAttribute('aria-pressed',String(dark));
+ document.querySelector('meta[name=theme-color]').content=dark?'#000000':'#f5f5f7';
+ for(const item of document.querySelectorAll('.slide,.project')){
+   const isSlide=item.classList.contains('slide'),id=+(item.dataset.show??item.dataset.group);
+   if(id!==0&&id!==3)continue;
+   const frames=projects[id].works;
+   const n=frames.findIndex(x=>x.title==='GUI - '+(dark?'Dark':'Light')+(id===0?' - Solid':''));
+   if(n<0)continue;
+   if(isSlide)item.dataset.frame=n;else item.dataset.index=n;
+   item.href=frames[n].img;
+   item.querySelector('img').src=frames[n].thumb;
+   item.querySelector('img').alt=projects[id].name+' '+frames[n].title;
+ }
 }
-
-// ---------- CARD CURSOR GLOW (subtle, no transform) ----------
-function bindCardCursor(selector) {
-  document.querySelectorAll(selector).forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-      card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-    });
-  });
+let saved;try{saved=localStorage.getItem('niorze.mode')}catch{}
+syncTheme(saved==='dark');
+$('theme').onclick=()=>{syncTheme(!dark);try{localStorage.setItem('niorze.mode',dark?'dark':'light')}catch{}};
+if(deck.length){
+ const rail=$('worksGrid');
+ function arrange(target){
+   active=(target+deck.length)%deck.length;
+   deck.forEach((card,i)=>{
+      let p=(i-active+deck.length)%deck.length;
+      if(p>deck.length/2)p-=deck.length;
+      card.dataset.pos=p;
+      card.inert=Math.abs(p)>1;
+      card.tabIndex=p===0?0:-1;
+      card.setAttribute('aria-current',p===0?'true':'false')
+   });
+   const g=projects[+deck[active].dataset.show];
+   $('current').textContent=g.name;
+ }
+ function view(button){
+   const el=deck[active];
+   opener=button;project=projects[+el.dataset.show];index=+el.dataset.frame;
+   render();modal.showModal()
+ }
+ let down,ignore=false;
+ for(const [i,el] of deck.entries()){
+   el.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();if(ignore)return;
+    if(active!==i)arrange(i);else view(el)
+   });
+   el.ondragstart=()=>false;
+ }
+ rail.addEventListener('pointerdown',e=>{ignore=false;down={x:e.clientX,y:e.clientY}});
+ rail.addEventListener('pointerup',e=>{
+   if(!down)return;
+   const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;
+   if(Math.abs(dx)>Math.max(32,Math.abs(dy)*1.25)){
+     ignore=true;arrange(active+(dx<0?1:-1));setTimeout(()=>ignore=false,320)
+   }
+ });
+ rail.addEventListener('pointercancel',()=>down=null);
+ $('earlier').onclick=()=>arrange(active-1);
+ $('later').onclick=()=>arrange(active+1);
+ $('current').onclick=()=>view($('current'));
+ document.addEventListener('keydown',e=>{
+   if(modal.open||$('front')?.hidden||e.altKey||e.ctrlKey||e.metaKey||rail.getBoundingClientRect().bottom<=0)return;
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     const inRail=rail.contains(document.activeElement);
+     arrange(active+(e.key==='ArrowRight'?1:-1));
+     if(inRail)deck[active].focus({preventScroll:true})
+   }
+ });
+ arrange(0);
 }
+document.querySelectorAll('.cover.square').forEach(box=>box.style.setProperty('--repeat','url("'+box.querySelector('img').src+'")'));
 
-// ---------- LIGHTBOX ----------
-const lb = document.getElementById('lightbox');
-const lbContent = document.getElementById('lightboxContent');
-function openLightbox(text) {
-  lbContent.innerHTML = `<span class="lightbox-text">${text}</span>`;
-  lb.classList.add('open');
-  lb.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-function openLightboxImage(w) {
-  lbContent.innerHTML = `
-    <img class="lightbox-img" src="${w.img}" alt="${w.title} — ${w.tag}" />
-    <div class="lightbox-caption">
-      <span class="lightbox-tag">${w.tag}</span>
-      <span class="lightbox-title">${w.title}</span>
-    </div>`;
-  lb.classList.add('open');
-  lb.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-function closeLightbox() {
-  lb.classList.remove('open');
-  lb.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
-// ---------- REVEAL ON SCROLL ----------
-function wireReveal() {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(en => {
-      if (en.isIntersecting) {
-        en.target.classList.add('in');
-        io.unobserve(en.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
-  const t = document.querySelector('.hero-title');
-  if (t) requestAnimationFrame(() => t.classList.add('in'));
-
-  document.querySelectorAll('.section .h2, .section .prose, .footnote')
-    .forEach(el => {
-      el.classList.add('fade-up');
-      io.observe(el);
-    });
-}
-
-// ---------- LUCIDE ----------
-function renderIcons() {
-  if (window.lucide) window.lucide.createIcons({ attrs: { 'stroke-width': 2 } });
-}
-
-// ---------- INIT ----------
-(function init() {
-  let lang = 'ru';
-  try { lang = localStorage.getItem('niorze.lang') || 'ru'; } catch(e) {}
-  initMarquee();
-  applyLang(lang);
-  wireReveal();
-  // lucide is deferred; wait for it
-  if (window.lucide) renderIcons();
-  else window.addEventListener('load', renderIcons);
-})();
