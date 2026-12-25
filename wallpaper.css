@@ -22,3 +22,23 @@ header,main,section,footer {background:transparent;}
 dialog,dialog::backdrop {background:var(--wallpaper) center/cover no-repeat fixed;}
 .viewer select {background:var(--wallpaper) center/cover no-repeat;color:#fff;}
 @media(max-width:1020px) {nav {background:var(--wallpaper) center/cover no-repeat;}}
+
+/* Continuous rainbow lettering with luminous shadows on every visible label. */
+@keyframes niorze-rainbow-text {
+  0%,100% {color:#ff4569;}
+  16.666% {color:#ffad33;}
+  33.333% {color:#fff15a;}
+  50% {color:#5dff9d;}
+  66.666% {color:#50d9ff;}
+  83.333% {color:#bd79ff;}
+}
+body,body :is(h1,h2,h3,h4,h5,h6,p,span,a,button,summary,label,small,strong,b,em,li,dt,dd,select,option,output,figcaption,legend,th,td) {
+  animation:niorze-rainbow-text 6s linear infinite;
+  text-shadow:0 0 4px currentColor,0 0 12px currentColor,0 0 22px currentColor,0 2px 5px #000;
+}
+body :is(h1,h2,h3,h4,h5,h6,p,span,a,button,summary,label,small,strong,b,em,li,dt,dd,select,option,output,figcaption,legend,th,td):nth-child(3n+1) {animation-delay:-.8s;}
+body :is(h1,h2,h3,h4,h5,h6,p,span,a,button,summary,label,small,strong,b,em,li,dt,dd,select,option,output,figcaption,legend,th,td):nth-child(3n+2) {animation-delay:-2.65s;}
+body :is(h1,h2,h3,h4,h5,h6,p,span,a,button,summary,label,small,strong,b,em,li,dt,dd,select,option,output,figcaption,legend,th,td):nth-child(3n) {animation-delay:-4.4s;}
+@media (prefers-reduced-motion:reduce) {
+  body,body :is(h1,h2,h3,h4,h5,h6,p,span,a,button,summary,label,small,strong,b,em,li,dt,dd,select,option,output,figcaption,legend,th,td) {animation:none;color:#b9f4ff;}
+}
